@@ -1,0 +1,10 @@
+{
+  "params": {
+    "temperature": 2.0,
+    "max_stocks": 5,
+    "min_stocks": 2,
+    "target_exposure": 1.0,
+    "score_threshold_percentile": 50
+  },
+  "walk_forward_score": 0.03347987537945884
+}

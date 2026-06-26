@@ -8,6 +8,7 @@ import torch
 from tqdm import tqdm
 
 from config import config
+from lgbm_config import get_max_workers
 from model import StockTransformer
 from utils import engineer_features_39, engineer_features_158plus39
 
@@ -61,8 +62,8 @@ def preprocess_predict_data(df, stockid2idx):
 	if len(groups) == 0:
 		raise ValueError('输入数据为空，无法预测')
 
-	num_processes = min(10, mp.cpu_count())
-	print('cpus!!!!!!!!!!!!!!!!!!',mp.cpu_count())
+	num_processes = get_max_workers()
+	print(f'预测特征工程并行进程数: {num_processes}')
 	with mp.Pool(processes=num_processes) as pool:
 		processed_list = list(tqdm(pool.imap(feature_engineer, groups), total=len(groups), desc='预测集特征工程'))
 

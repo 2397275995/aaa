@@ -19,3 +19,9 @@ wheels/
 
 *.tar
 
+# 运行时产物 / 临时文件
+temp/
+model/lgbm_ensemble/_wf_tmp/
+model/lgbm_ensemble/feature_cache.joblib
+model/lgbm_ensemble/latest_day_cache.joblib
+

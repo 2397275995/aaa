@@ -1,1 +1,1 @@
-python code/src/train.py
+python code/src/train_all.py
